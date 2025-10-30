@@ -1,0 +1,28 @@
+import { useState } from "react";
+
+export default function ZamaScoreCalculator() { const [impressions, setImpressions] = useState(0); const [likes, setLikes] = useState(0); const [retweets, setRetweets] = useState(0); const [quotes, setQuotes] = useState(0); const [replies, setReplies] = useState(0); const [other, setOther] = useState(0);
+
+const engagements = likes + retweets + quotes + replies + other; const er = impressions > 0 ? ((engagements / impressions) * 100).toFixed(2) : 0; const score = ( impressions * 0.4 + engagements * 0.4 + parseFloat(er) * 0.2 ).toFixed(2);
+
+return ( <div className="min-h-screen bg-black text-yellow-400 flex flex-col items-center justify-center p-6"> <h1 className="text-3xl font-bold mb-6">⚡ Zama Leaderboard Score Calculator</h1> <div className="grid grid-cols-2 gap-4 bg-zinc-900 p-6 rounded-2xl shadow-xl w-full max-w-md"> <label>Impressions:</label> <input type="number" className="bg-black border border-yellow-400 rounded p-2" value={impressions} onChange={(e) => setImpressions(Number(e.target.value))} />
+
+<label>Likes:</label>
+    <input type="number" className="bg-black border border-yellow-400 rounded p-2" value={likes} onChange={(e) => setLikes(Number(e.target.value))} />
+
+    <label>Retweets:</label>
+    <input type="number" className="bg-black border border-yellow-400 rounded p-2" value={retweets} onChange={(e) => setRetweets(Number(e.target.value))} />
+
+    <label>Quotes:</label>
+    <input type="number" className="bg-black border border-yellow-400 rounded p-2" value={quotes} onChange={(e) => setQuotes(Number(e.target.value))} />
+
+    <label>Replies:</label>
+    <input type="number" className="bg-black border border-yellow-400 rounded p-2" value={replies} onChange={(e) => setReplies(Number(e.target.value))} />
+
+    <label>Other Engagements (optional):</label>
+    <input type="number" className="bg-black border border-yellow-400 rounded p-2" value={other} onChange={(e) => setOther(Number(e.target.value))} />
+  </div>
+
+  <div className="mt-6 text-center">
+    <p className="text-lg">Total Engagements
+
+      
